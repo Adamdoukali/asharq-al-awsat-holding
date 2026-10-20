@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,20 +18,21 @@
       text-align: center;
       padding: 140px 24px 60px;
       overflow: hidden;
+      background-color: var(--bg-primary);
     }
     .fleet-hero .hero-backdrop {
       position: absolute;
       inset: 0;
       background-size: cover;
       background-position: center;
-      filter: brightness(0.65);
+      filter: brightness(0.92) contrast(1.05);
       transform: scale(1.04);
       z-index: 1;
     }
     .fleet-hero .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(14, 16, 20, 0.6) 0%, rgba(14, 16, 20, 0.85) 100%);
+      background: linear-gradient(180deg, rgba(248, 249, 251, 0.78) 0%, rgba(248, 249, 251, 0.92) 100%);
       z-index: 2;
     }
     .fleet-hero .hero-content {
@@ -41,11 +42,11 @@
       margin: 0 auto;
       padding: 36px 32px;
       border-radius: 24px;
-      background: rgba(14, 16, 20, 0.82);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border-medium);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.07);
     }
     .fleet-hero .hero-badge {
       display: inline-flex;
@@ -53,11 +54,11 @@
       gap: 8px;
       padding: 7px 18px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--gold-light, #DFBF7A);
+      background: rgba(158, 27, 50, 0.06);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-primary, #9E1B32);
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 14px;
@@ -65,19 +66,19 @@
     .fleet-hero .hero-title {
       font-family: var(--font-serif);
       font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 400;
+      font-weight: 600;
       line-height: 1.15;
-      color: #FFFFFF !important;
+      color: #0E1015 !important;
       letter-spacing: -0.02em;
       margin: 0;
     }
     .fleet-hero .hero-title em {
       font-style: italic;
-      color: #E2C285 !important;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+      color: var(--burgundy-primary, #9E1B32) !important;
+      text-shadow: none;
     }
     .fleet-hero .hero-description {
-      color: rgba(255, 255, 255, 0.88) !important;
+      color: var(--text-secondary, #333A48) !important;
       max-width: 680px;
       margin: 14px auto 0;
       font-size: 1.02rem;
@@ -202,14 +203,14 @@
       </nav>
 
       <a href="index.html" class="brand-center-logo" aria-label="Asharq Al Awsat Group">
-        <img src="assets/logo_dark.png" alt="Asharq Al Awsat Group" class="logo-img">
+        <img src="assets/logo_gold.png" alt="Asharq Al Awsat Group" class="logo-img">
         <span class="brand-text">Mobility</span>
       </a>
 
       <div class="nav-right">
         <div class="control-pills">
-          <button type="button" class="btn-pill" data-theme-btn="light">☀️ Jour</button>
-          <button type="button" class="btn-pill active" data-theme-btn="dark">🌙 Nuit</button>
+          <button type="button" class="btn-pill active" data-theme-btn="light">☀️ Jour</button>
+          <button type="button" class="btn-pill" data-theme-btn="dark">🌙 Nuit</button>
         </div>
         <a href="https://wa.me/212600907262?text=Bonjour,%20je%20souhaite%20réserver%20un%20véhicule%20prestige" target="_blank" class="btn-portal-switch">
           <span>Réservation VIP</span>
@@ -309,7 +310,7 @@
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-brand-col">
-        <img src="assets/logo_dark.png" alt="Asharq Al Awsat Group" class="footer-logo-img">
+        <img src="assets/logo_gold.png" alt="Asharq Al Awsat Group" class="footer-logo-img">
         <p style="color: var(--text-secondary); font-size: 0.9rem;">
           Pôle Mobilité du Groupe Asharq Al Awsat • Tanger, Maroc.
         </p>

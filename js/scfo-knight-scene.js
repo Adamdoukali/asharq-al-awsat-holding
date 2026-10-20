@@ -30,7 +30,7 @@
 
     // 1. Scene & Renderer Setup
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x050607, 0.045);
+    scene.fog = new THREE.FogExp2(0xF8F9FB, 0.015);
 
     const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(0, 0, 5.8);
@@ -94,7 +94,7 @@
 
     // Load Asharq Al Awsat emblem texture
     const textureLoader = new THREE.TextureLoader();
-    textureLoader.load('assets/emblem_white.png', (texture) => {
+    textureLoader.load('assets/emblem_gold.png', (texture) => {
       texture.encoding = THREE.sRGBEncoding;
 
       // Inner calligraphy glowing disc
@@ -102,21 +102,20 @@
       const discMat = new THREE.MeshBasicMaterial({
         map: texture,
         transparent: true,
-        opacity: 0.92,
-        blending: THREE.AdditiveBlending,
+        opacity: 0.95,
         depthWrite: false
       });
       const discMesh = new THREE.Mesh(discGeo, discMat);
       discMesh.name = 'emblemDisc';
       emblemGroup.add(discMesh);
 
-      // Outer luminous halo circle
+      // Outer luminous halo circle (Warm Imperial Gold & Burgundy)
       const haloGeo = new THREE.RingGeometry(1.22, 1.34, 64);
       const haloMat = new THREE.ShaderMaterial({
         uniforms: {
           uTime: { value: 0 },
-          uColor: { value: new THREE.Color(0xF0E4D2) },
-          uOpacity: { value: 0.85 }
+          uColor: { value: new THREE.Color(0xC5A059) },
+          uOpacity: { value: 0.9 }
         },
         vertexShader: `
           varying vec2 vUv;
@@ -153,9 +152,9 @@
       canvasGlow.height = 128;
       const ctxGlow = canvasGlow.getContext('2d');
       const radGrad = ctxGlow.createRadialGradient(64, 64, 0, 64, 64, 64);
-      radGrad.addColorStop(0, 'rgba(255, 245, 230, 0.45)');
-      radGrad.addColorStop(0.35, 'rgba(220, 195, 160, 0.18)');
-      radGrad.addColorStop(0.7, 'rgba(180, 160, 140, 0.05)');
+      radGrad.addColorStop(0, 'rgba(197, 160, 89, 0.35)');
+      radGrad.addColorStop(0.35, 'rgba(158, 27, 50, 0.18)');
+      radGrad.addColorStop(0.7, 'rgba(197, 160, 89, 0.06)');
       radGrad.addColorStop(1, 'transparent');
       ctxGlow.fillStyle = radGrad;
       ctxGlow.fillRect(0, 0, 128, 128);

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Asharq Al Awsat Group — Holding Familial d'Excellence à Tanger</title>
   <meta name="description" content="Asharq Al Awsat Group — Plus de 35 ans de vision et d'excellence dans le développement immobilier de prestige et la mobilité de luxe à Tanger, Maroc.">
-  <link rel="icon" type="image/png" href="assets/emblem_white.png">
+  <link rel="icon" type="image/png" href="assets/emblem_gold.png">
 
   <!-- Apple & Modern Minimalist Fonts: Caveat (Ray Corral luxury script), Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@
   <header class="holding-header" id="master-header">
     <!-- Brand / White Emblem -->
     <a href="index.html" class="holding-logo-brand" aria-label="Asharq Al Awsat Group">
-      <img src="assets/emblem_white.png" alt="Emblème Blanc Asharq Al Awsat" id="nav-emblem" style="filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));">
+      <img src="assets/emblem_gold.png" alt="Emblème Asharq Al Awsat" id="nav-emblem" style="filter: drop-shadow(0 2px 8px rgba(158, 27, 50, 0.25));">
       <span class="holding-brand-title">Asharq Al Awsat <span>Group</span></span>
     </a>
 
@@ -188,7 +188,7 @@
 
           <!-- Family Signature -->
           <div class="family-signature-lockup">
-            <img src="assets/emblem_white.png" alt="Emblème Asharq Al Awsat" class="family-sig-emblem">
+            <img src="assets/emblem_gold.png" alt="Emblème Asharq Al Awsat" class="family-sig-emblem">
             <div class="family-sig-info">
               <span class="family-sig-name">La Famille Fondatrice</span>
               <span class="family-sig-role">Groupe Asharq Al Awsat • Tanger, Maroc</span>
@@ -1017,28 +1017,36 @@
         mouseCanvasY = -1000;
       });
 
-      // 48 Anti-Gravity Floating Shards & Micro-Particles
+      // 48 Anti-Gravity Floating Shards & Micro-Particles with Vivid Brand Colors
       const particleCount = 48;
       const particles = [];
+      const colorPalettes = [
+        '158, 27, 50',   // Royal Burgundy
+        '196, 35, 64',   // Vivid Carmine
+        '197, 160, 89',  // Imperial Gold
+        '212, 175, 55',  // Champagne Gold
+        '30, 36, 48'     // Architectural Titanium
+      ];
       for (let i = 0; i < particleCount; i++) {
         particles.push({
           x: Math.random() * (width || window.innerWidth),
           y: Math.random() * (height || window.innerHeight),
           vx: (Math.random() - 0.5) * 0.4,
           vy: -(0.35 + Math.random() * 0.75), // Zero-G upward buoyancy
-          size: 1.2 + Math.random() * 2.8,
-          alpha: 0.15 + Math.random() * 0.5,
-          baseAlpha: 0.15 + Math.random() * 0.5,
+          size: 1.4 + Math.random() * 3.0,
+          alpha: 0.25 + Math.random() * 0.55,
+          baseAlpha: 0.25 + Math.random() * 0.55,
           pulseOffset: Math.random() * Math.PI * 2,
-          isShard: Math.random() > 0.65
+          isShard: Math.random() > 0.65,
+          colorRGB: colorPalettes[i % colorPalettes.length]
         });
       }
 
-      // Morphing Liquid Mesh Nodes (3 harmonic blobs)
+      // Morphing Liquid Mesh Nodes (3 harmonic blobs with soft luxury tones)
       const blobs = [
-        { cx: 0.35, cy: 0.45, r: 280, speedX: 0.7, speedY: 0.9, phase: 0 },
-        { cx: 0.65, cy: 0.40, r: 320, speedX: 0.8, speedY: 0.6, phase: 2.1 },
-        { cx: 0.50, cy: 0.60, r: 260, speedX: 0.6, speedY: 1.1, phase: 4.3 }
+        { cx: 0.35, cy: 0.45, r: 280, speedX: 0.7, speedY: 0.9, phase: 0, rgb: '158, 27, 50' },
+        { cx: 0.65, cy: 0.40, r: 320, speedX: 0.8, speedY: 0.6, phase: 2.1, rgb: '197, 160, 89' },
+        { cx: 0.50, cy: 0.60, r: 260, speedX: 0.6, speedY: 1.1, phase: 4.3, rgb: '196, 35, 64' }
       ];
 
       let lastTime = performance.now();
@@ -1062,8 +1070,8 @@
           const morphR = b.r + Math.sin(time * 1.5 + b.phase) * 35;
 
           const grad = ctx.createRadialGradient(morphX, morphY, 0, morphX, morphY, morphR);
-          grad.addColorStop(0, 'rgba(255, 255, 255, 0.055)');
-          grad.addColorStop(0.5, 'rgba(180, 185, 200, 0.025)');
+          grad.addColorStop(0, `rgba(${b.rgb}, 0.045)`);
+          grad.addColorStop(0.5, `rgba(${b.rgb}, 0.015)`);
           grad.addColorStop(1, 'transparent');
 
           ctx.fillStyle = grad;
@@ -1108,7 +1116,7 @@
           // Pulsing opacity
           const currentAlpha = p.baseAlpha * (0.7 + Math.sin(time * 2 + p.pulseOffset) * 0.3);
 
-          ctx.fillStyle = `rgba(255, 255, 255, ${currentAlpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(${p.colorRGB}, ${currentAlpha.toFixed(3)})`;
           if (p.isShard) {
             ctx.save();
             ctx.translate(p.x, p.y);
