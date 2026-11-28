@@ -4,7 +4,7 @@
    High-Contrast Deep Ink Typography & Vibrant Royal Burgundy / Gold Accents
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 :root {
   /* Crisp Modern Pure White & Architectural Light Grey Palette */
@@ -55,10 +55,11 @@
   --border-burgundy: rgba(158, 27, 50, 0.28);
   --border-gold: rgba(197, 160, 89, 0.35);
 
-  /* Unslop Architectural Typography & Nested Radii */
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+  /* Unslop Architectural Typography & Nested Radii (heydamir/unslop standard) */
+  --font-display: 'Instrument Serif', 'Newsreader', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Instrument Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-arabic-display: 'Amiri', 'Traditional Arabic', serif;
   --font-apple: var(--font-sans);
   --font-serif: var(--font-display);
 
@@ -99,6 +100,23 @@ body {
   color: var(--text-primary);
 }
 
+/* Unslop RTL & Letter-Spacing Standards (references/rtl.md & references/signs.md) */
+[lang="ar"], .ar, [dir="rtl"], .family-arabic-title, .family-arabic-signature {
+  letter-spacing: 0 !important;
+}
+
+/* Quiet chrome & sentence case standard */
+.portal-eyebrow,
+.card-eyebrow,
+.loam-eyebrow,
+.section-tagline,
+.chip-loc,
+.contact-topic-label,
+.contact-field-label,
+.contact-channel-label {
+  text-transform: none;
+}
+
 /* ==========================================================================
    Header: Minimalist Apple Floating Nav (Crisp White & Frosted Glass)
    ========================================================================== */
@@ -119,7 +137,7 @@ body {
   transform: translateY(-115%);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, padding 0.35s ease, background 0.3s ease;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, padding 0.35s ease, background 0.3s ease;
 }
 
 .holding-header.scrolled {
@@ -352,8 +370,8 @@ body {
 .scfo-control-label {
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--text-secondary);
   padding-right: 8px;
   border-right: 1px solid var(--border-medium);
@@ -443,7 +461,7 @@ body {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--text-secondary);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
   pointer-events: none;
@@ -474,7 +492,7 @@ body {
   object-fit: contain;
   transform-style: preserve-3d;
   will-change: transform, filter;
-  transition: transform 0.1s ease-out, filter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.1s ease-out, filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   filter: drop-shadow(0 20px 40px rgba(158, 27, 50, 0.2)) drop-shadow(0 0 40px rgba(197, 160, 89, 0.25));
 }
 
@@ -499,7 +517,7 @@ body {
 }
 
 .hero-shockwave.active {
-  animation: shockwavePulse 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: shockwavePulse 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes shockwavePulse {
@@ -535,7 +553,7 @@ body {
   font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--text-muted);
   transition: color 0.25s ease;
 }
@@ -595,8 +613,8 @@ body {
   width: fit-content;
   font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--burgundy-primary);
   box-shadow: 0 4px 16px rgba(158, 27, 50, 0.08);
 }
@@ -690,7 +708,7 @@ body {
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: none;
   width: fit-content;
   margin-bottom: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
@@ -719,7 +737,7 @@ body {
   color: var(--burgundy-primary);
   display: block;
   margin-top: 5px;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.01em;
   font-weight: 700;
 }
 
@@ -744,8 +762,8 @@ body {
   color: var(--burgundy-primary);
   font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   width: fit-content;
   box-shadow: 0 4px 12px rgba(158, 27, 50, 0.06);
 }
@@ -920,7 +938,7 @@ body {
   color: var(--burgundy-primary);
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
 
@@ -969,7 +987,7 @@ body {
   background-position: center;
   filter: brightness(0.96) contrast(1.04);
   transform: scale(1.04);
-  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
   will-change: transform;
 }
 
@@ -1018,8 +1036,8 @@ body {
   border: 1px solid var(--border-burgundy);
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--burgundy-primary);
   box-shadow: 0 4px 16px rgba(158, 27, 50, 0.08);
 }
@@ -1062,7 +1080,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--text-primary);
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .portal-subtitle {
@@ -1159,7 +1177,7 @@ body {
   border: 1px solid var(--border-burgundy);
   box-shadow: 0 20px 60px rgba(158, 27, 50, 0.12), inset 0 0 30px rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(20px);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, border-color 0.5s ease;
 }
 
 .circle-auto-badge:hover {
@@ -1186,9 +1204,9 @@ body {
   font-family: var(--font-apple);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.01em;
   fill: var(--burgundy-primary);
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .circle-auto-center-btn {
@@ -1304,8 +1322,8 @@ body {
   font-size: 0.7rem;
   color: var(--burgundy-primary);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1326,14 +1344,14 @@ body {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
   text-decoration: none;
   display: block;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .project-peek-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-peek-card:hover {
@@ -1357,8 +1375,8 @@ body {
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--burgundy-primary);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
@@ -1462,8 +1480,8 @@ body {
 .contact-topic-label {
   font-size: 0.74rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: 0.01em;
   color: var(--text-secondary);
 }
 
@@ -1526,8 +1544,8 @@ body {
 .contact-field-label {
   font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--text-secondary);
 }
 
@@ -1575,8 +1593,8 @@ body {
 .contact-channel-label {
   font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--text-secondary);
 }
 
@@ -1775,8 +1793,8 @@ body {
 .contact-quick-card h4 {
   font-size: 0.74rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  text-transform: none;
+  letter-spacing: 0.01em;
   color: var(--burgundy-primary);
   margin: 0;
 }
@@ -1906,7 +1924,7 @@ body {
   pointer-events: none;
   opacity: 0;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .scroll-dot:hover {
@@ -1952,8 +1970,8 @@ body {
 .holding-footer-col h4 {
   font-size: 0.8rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--burgundy-primary);
   margin-bottom: 18px;
 }
@@ -2559,7 +2577,7 @@ body {
   pointer-events: none;
   text-decoration: none;
   cursor: pointer;
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .secret-easter-egg-pill.visible {

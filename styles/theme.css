@@ -1,10 +1,10 @@
 /* Asharq Al Awsat Group — Design Tokens & Theme Engine
-   Inspired by Atmos Gallery & Apple Human Interface Guidelines */
+   Crafted strictly to the Unslop specification (Damir Sokolovsky / heydamir) */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 :root {
-  /* Common Brand Colors: Royal Burgundy Palette */
+  /* Common Brand Colors: Royal Burgundy Palette (Preserved 100%) */
   --gold-primary: #9E1B32;
   --gold-light: #C42340;
   --gold-dark: #6B0F1A;
@@ -14,12 +14,14 @@
   --burgundy-light: #F5BAC5;
   --burgundy-glow: rgba(158, 27, 50, 0.35);
   
-  /* Font Stacks */
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  /* Unslop Typography Stacks (heydamir/unslop tokens) */
+  --font-sans: 'Instrument Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', 'Newsreader', 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Instrument Serif', 'Newsreader', 'Cormorant Garamond', Georgia, serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-arabic-display: 'Amiri', serif;
 
-  /* Default Light Theme Tokens (Crisp Modern Pure White & Architectural Light Grey) */
+  /* Default Light Theme Tokens */
   --bg-primary: #F8F9FB;
   --bg-secondary: #F1F3F7;
   --bg-tertiary: #E5E8EF;
@@ -45,17 +47,25 @@
   --loader-ink: #0E1015;
   --loader-track: rgba(14, 16, 21, 0.10);
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.07);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.10);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.08);
 
+  /* Unslop Nested Radii Tokens */
+  --radius-tag: 6px;
+  --radius-button: 8px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
   --radius-sm: 8px;
   --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-full: 9999px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
   
-  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Unslop Motion Tokens (single unified curve: cubic-bezier(0.22, 1, 0.36, 1)) */
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-entrance: 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Dark / Night Mode Tokens (Atmos Inspired: #141413 ground) */
