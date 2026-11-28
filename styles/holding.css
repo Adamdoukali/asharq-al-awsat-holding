@@ -101,7 +101,11 @@ body {
 }
 
 /* Unslop RTL & Letter-Spacing Standards (references/rtl.md & references/signs.md) */
-[lang="ar"], .ar, [dir="rtl"], .family-arabic-title, .family-arabic-signature {
+[lang="ar"],
+.ar,
+[dir="rtl"],
+.family-arabic-title,
+.family-arabic-signature {
   letter-spacing: 0 !important;
 }
 
@@ -394,8 +398,17 @@ body {
 }
 
 @keyframes scfoPulseGreen {
-  0%, 100% { opacity: 0.6; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.2); }
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
 
 .scfo-finish-btn {
@@ -523,8 +536,15 @@ body {
 }
 
 @keyframes shockwavePulse {
-  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
-  100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
 }
 
 /* Minimalist Luxury Scroll Down Indicator */
@@ -575,10 +595,13 @@ body {
 }
 
 @keyframes heroScrollBob {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
     opacity: 0.6;
   }
+
   50% {
     transform: translateY(5px);
     opacity: 1;
@@ -924,7 +947,7 @@ body {
 .family-image-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 40%, rgba(14, 16, 21, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(14, 16, 21, 0.85) 100%);
   pointer-events: none;
 }
 
@@ -1002,7 +1025,7 @@ body {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 35% 50%, rgba(255, 255, 255, 0.90) 0%, rgba(248, 249, 251, 0.78) 55%, rgba(241, 243, 247, 0.65) 100%),
-              linear-gradient(180deg, rgba(248, 249, 251, 0.85) 0%, transparent 40%, rgba(248, 249, 251, 0.92) 100%);
+    linear-gradient(180deg, rgba(248, 249, 251, 0.85) 0%, transparent 40%, rgba(248, 249, 251, 0.92) 100%);
   pointer-events: none;
 }
 
@@ -1232,8 +1255,13 @@ body {
 }
 
 @keyframes spinCircleBadge {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ==========================================================================
@@ -1709,8 +1737,15 @@ body {
 }
 
 @keyframes fadeInSuccess {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .success-check-badge {
@@ -2014,17 +2049,21 @@ body {
   .holding-nav-links {
     display: none;
   }
+
   .family-word-container {
     grid-template-columns: 1fr;
     gap: 40px;
   }
+
   .family-visual-col {
     order: -1;
   }
+
   .portal-container {
     grid-template-columns: 1fr;
     gap: 40px;
   }
+
   .holding-footer-container {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
@@ -2032,8 +2071,10 @@ body {
 }
 
 @media (max-width: 820px) {
+
   /* 1. Natural Height & Free Touch Scrolling */
-  html, body {
+  html,
+  body {
     overflow-x: hidden !important;
     overflow-y: auto !important;
     height: auto !important;
@@ -2085,7 +2126,7 @@ body {
     font-weight: 700 !important;
   }
 
-  /* 3. Hero Section: Spacious Stage for 3D Knight & Sleek Glass Overlay */
+  /* 3. Hero Section: Ergonomic Mobile Stage with 3D Knight & Thumb-Zone Action */
   .ray-hero {
     position: relative !important;
     height: auto !important;
@@ -2094,7 +2135,7 @@ body {
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-end !important;
-    padding: 60px 14px 20px !important;
+    padding: 72px 18px 24px !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
   }
@@ -2103,14 +2144,15 @@ body {
     display: none !important;
   }
 
+  /* 3D Knight gets dedicated top stage on mobile with touch interactions */
   #scfo-3d-container {
     position: absolute !important;
     top: 0 !important;
     left: 0 !important;
     width: 100% !important;
-    height: 100% !important;
-    pointer-events: none !important;
-    opacity: 0.95 !important;
+    height: 52% !important;
+    pointer-events: auto !important;
+    opacity: 0.98 !important;
     z-index: 2 !important;
   }
 
@@ -2119,67 +2161,82 @@ body {
     top: auto !important;
     left: auto !important;
     transform: none !important;
-    max-width: 440px !important;
+    max-width: 480px !important;
     width: 100% !important;
     margin: 0 auto !important;
     z-index: 5 !important;
-    background: rgba(255, 255, 255, 0.94) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     backdrop-filter: blur(24px) !important;
     -webkit-backdrop-filter: blur(24px) !important;
-    border: 1px solid var(--border-medium) !important;
-    border-radius: 16px !important;
-    padding: 14px 16px !important;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08) !important;
-    gap: 6px !important;
+    border: 1px solid rgba(14, 16, 21, 0.08) !important;
+    border-radius: 24px !important;
+    padding: 22px 20px !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06) !important;
+    gap: 8px !important;
     box-sizing: border-box !important;
   }
 
   .hero-brand-pill {
-    padding: 3px 8px !important;
-    font-size: 0.66rem !important;
-    letter-spacing: 0.06em !important;
+    padding: 4px 10px !important;
+    font-size: 0.70rem !important;
+    letter-spacing: 0.04em !important;
     margin-bottom: 2px !important;
+    border-radius: 8px !important;
+    align-self: flex-start !important;
   }
 
   .hero-display-title {
-    gap: 2px !important;
-    line-height: 1.1 !important;
+    gap: 4px !important;
+    line-height: 1.15 !important;
   }
 
   .hero-ar-calligraphy {
-    font-size: 1.55rem !important;
-    line-height: 1.15 !important;
+    font-size: 1.65rem !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
     color: var(--burgundy-primary) !important;
   }
 
   .hero-en-title {
-    font-size: 1.18rem !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.01em !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
     color: var(--text-primary) !important;
   }
 
   .hero-display-motto {
-    font-size: 0.78rem !important;
-    line-height: 1.35 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.45 !important;
     color: var(--text-secondary) !important;
-    margin: 2px 0 6px !important;
+    margin: 4px 0 14px !important;
     max-width: 100% !important;
   }
 
+  /* Thumb-Zone CTAs: 48px touch targets, vertically stacked for effortless tapping */
   .hero-ctas-group {
     display: flex !important;
-    flex-direction: row !important;
-    gap: 8px !important;
+    flex-direction: column !important;
+    gap: 10px !important;
     width: 100% !important;
   }
 
-  .hero-ctas-group .btn-apple-dark,
+  .hero-ctas-group .btn-apple-dark {
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    font-size: 0.90rem !important;
+    font-weight: 600 !important;
+    border-radius: 14px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
   .hero-ctas-group .btn-apple-outline {
-    flex: 1 !important;
-    padding: 9px 10px !important;
-    font-size: 0.76rem !important;
-    border-radius: 8px !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    font-size: 0.84rem !important;
+    border-radius: 14px !important;
     justify-content: center !important;
     text-align: center !important;
   }
@@ -2194,12 +2251,12 @@ body {
     display: none !important;
   }
 
-  /* 5. Clean Section Sizing & Light Cards */
+  /* 5. Clean Section Sizing & 8-Point Grid Spacing (ceorkm/mobile-app-ui-design) */
   .section-family-word,
   .section-portal-screen {
     height: auto !important;
     min-height: auto !important;
-    padding: 64px 14px 36px !important;
+    padding: 72px 18px 48px !important;
     overflow: visible !important;
     display: flex !important;
     flex-direction: column !important;
@@ -2220,187 +2277,233 @@ body {
 
   .family-editorial-col,
   .portal-info-box {
-    background: rgba(255, 255, 255, 0.94) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     backdrop-filter: blur(24px) !important;
     -webkit-backdrop-filter: blur(24px) !important;
-    border: 1px solid var(--border-medium) !important;
-    border-radius: 18px !important;
-    padding: 18px 16px !important;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06) !important;
+    border: 1px solid rgba(14, 16, 21, 0.08) !important;
+    border-radius: 24px !important;
+    padding: 24px 20px !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.05) !important;
     width: 100% !important;
     box-sizing: border-box !important;
   }
 
-  /* 6. Family Section Typography */
+  /* 6. Family Section: Clean Luxury Heritage (No nested "Boxes inside Boxes") */
   .family-tag-pill {
-    font-size: 0.68rem !important;
-    padding: 3px 8px !important;
-    margin-bottom: 4px !important;
+    font-size: 0.70rem !important;
+    padding: 4px 10px !important;
+    margin-bottom: 6px !important;
+    border-radius: 8px !important;
   }
 
   .family-heading {
-    font-size: 1.35rem !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.01em !important;
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
     color: var(--text-primary) !important;
-    margin: 4px 0 !important;
+    margin: 6px 0 !important;
+    line-height: 1.25 !important;
   }
 
   .family-lead-statement {
-    font-size: 0.82rem !important;
-    line-height: 1.45 !important;
+    font-size: 0.86rem !important;
+    line-height: 1.5 !important;
     color: var(--text-secondary) !important;
-    margin: 6px 0 !important;
+    margin: 8px 0 12px !important;
   }
 
   .family-quote-box {
-    font-size: 0.78rem !important;
-    line-height: 1.4 !important;
-    padding: 10px 12px !important;
-    margin: 8px 0 !important;
-    border-radius: 8px !important;
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+    padding: 12px 14px !important;
+    margin: 12px 0 16px !important;
+    border-radius: 12px !important;
     border-left: 3px solid var(--burgundy-primary) !important;
     color: var(--text-primary) !important;
-    background: #FFFFFF !important;
+    background: rgba(158, 27, 50, 0.03) !important;
   }
 
+  /* Streamlined unbordered list instead of cramped nested boxes */
   .family-pillars-list {
     display: flex !important;
     flex-direction: column !important;
-    gap: 6px !important;
-    margin: 8px 0 !important;
+    gap: 12px !important;
+    margin: 14px 0 !important;
   }
 
   .family-pillar-item {
-    padding: 8px 10px !important;
-    border-radius: 8px !important;
-    background: rgba(158, 27, 50, 0.04) !important;
-    border: 1px solid var(--border-burgundy) !important;
-    gap: 8px !important;
-  }
-
-  .family-pillar-item strong {
-    font-size: 0.78rem !important;
-    color: var(--text-primary) !important;
-  }
-
-  .family-pillar-item p {
-    font-size: 0.72rem !important;
-    line-height: 1.3 !important;
-    color: var(--text-secondary) !important;
-    margin-top: 1px !important;
-  }
-
-  .family-signature-lockup {
-    margin-top: 10px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    display: flex !important;
+    align-items: flex-start !important;
     gap: 10px !important;
   }
 
+  .pillar-bullet {
+    width: 6px !important;
+    height: 6px !important;
+    min-width: 6px !important;
+    margin-top: 6px !important;
+    border-radius: 50% !important;
+    background: var(--burgundy-primary) !important;
+  }
+
+  .family-pillar-item strong {
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    display: block !important;
+  }
+
+  .family-pillar-item p {
+    font-size: 0.78rem !important;
+    line-height: 1.35 !important;
+    color: var(--text-secondary) !important;
+    margin-top: 2px !important;
+  }
+
+  .family-signature-lockup {
+    margin-top: 16px !important;
+    gap: 12px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid var(--border-subtle) !important;
+  }
+
   .family-sig-emblem {
-    width: 30px !important;
-    height: 30px !important;
+    width: 32px !important;
+    height: 32px !important;
   }
 
   .family-sig-name {
-    font-size: 0.80rem !important;
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
     color: var(--text-primary) !important;
   }
 
   .family-sig-role {
-    font-size: 0.68rem !important;
+    font-size: 0.72rem !important;
     color: var(--burgundy-primary) !important;
   }
 
   /* 7. Cars & Real Estate Portals */
   .portal-tag {
-    font-size: 0.68rem !important;
-    padding: 3px 8px !important;
-    margin-bottom: 4px !important;
+    font-size: 0.70rem !important;
+    padding: 4px 10px !important;
+    margin-bottom: 6px !important;
+    border-radius: 8px !important;
   }
 
   .portal-title {
-    margin: 4px 0 !important;
+    margin: 6px 0 !important;
   }
 
   .portal-arabic-name {
-    font-size: 1.55rem !important;
+    font-size: 1.65rem !important;
+    font-weight: 700 !important;
   }
 
   .portal-french-name {
-    font-size: 1.15rem !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
     color: var(--text-primary) !important;
   }
 
   .portal-desc {
-    font-size: 0.82rem !important;
-    line-height: 1.45 !important;
+    font-size: 0.86rem !important;
+    line-height: 1.5 !important;
     color: var(--text-secondary) !important;
-    margin: 6px 0 !important;
+    margin: 8px 0 12px !important;
   }
 
   .portal-badges-row {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 6px !important;
-    margin: 8px 0 !important;
+    gap: 8px !important;
+    margin: 10px 0 16px !important;
   }
 
   .portal-pill {
-    font-size: 0.70rem !important;
-    padding: 4px 10px !important;
-    border-radius: 9999px !important;
+    font-size: 0.74rem !important;
+    padding: 5px 12px !important;
+    border-radius: 8px !important;
     background: #FFFFFF !important;
+    border: 1px solid var(--border-subtle) !important;
     color: var(--text-primary) !important;
   }
 
   .btn-portal-action {
     width: 100% !important;
-    padding: 11px 16px !important;
-    font-size: 0.82rem !important;
-    border-radius: 10px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.90rem !important;
+    font-weight: 600 !important;
+    border-radius: 14px !important;
     box-sizing: border-box !important;
-    margin-top: 4px !important;
+    margin-top: 10px !important;
   }
 
-  /* Project chips on Real Estate */
+  /* Interactive Horizontal Swipeable Project Carousel (ceorkm/mobile-app-ui-design) */
   .portal-projects-chips {
     display: flex !important;
-    flex-direction: column !important;
-    gap: 8px !important;
-    margin: 10px 0 !important;
-    width: 100% !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    margin: 16px -20px 20px -20px !important;
+    padding: 4px 20px 12px 20px !important;
+    width: calc(100% + 40px) !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  .portal-projects-chips::-webkit-scrollbar {
+    display: none !important;
   }
 
   .portal-project-chip {
-    padding: 8px 12px !important;
-    border-radius: 10px !important;
-    gap: 10px !important;
-    width: 100% !important;
+    flex: 0 0 230px !important;
+    scroll-snap-align: start !important;
+    padding: 12px 14px !important;
+    border-radius: 16px !important;
+    gap: 12px !important;
     box-sizing: border-box !important;
     background: #FFFFFF !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04) !important;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .portal-project-chip:active {
+    transform: scale(0.97) !important;
   }
 
   .chip-logo-box {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
-    border-radius: 6px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    border-radius: 10px !important;
   }
 
   .chip-title {
-    font-size: 0.82rem !important;
-    font-weight: 800 !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
     color: var(--text-primary) !important;
   }
 
   .chip-loc {
-    font-size: 0.70rem !important;
+    font-size: 0.72rem !important;
     color: var(--burgundy-primary) !important;
   }
 
-  /* 8. Contact Stage & Console */
+  /* 8. Contact Stage & Console: Touch-Friendly 48px Targets */
   .section-contact-stage {
-    padding: 64px 14px 40px !important;
+    padding: 72px 18px 48px !important;
     background-color: #F1F3F7 !important;
   }
 
@@ -2414,100 +2517,128 @@ body {
   }
 
   .contact-console-card {
-    padding: 18px 16px !important;
-    border-radius: 18px !important;
-    background: rgba(255, 255, 255, 0.96) !important;
-    border: 1px solid var(--border-medium) !important;
+    padding: 24px 20px !important;
+    border-radius: 24px !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: 1px solid rgba(14, 16, 21, 0.08) !important;
     box-sizing: border-box !important;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.05) !important;
   }
 
   .contact-main-heading {
-    font-size: 1.30rem !important;
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
     margin: 4px 0 !important;
     color: var(--text-primary) !important;
   }
 
   .contact-sub-statement {
-    font-size: 0.76rem !important;
+    font-size: 0.82rem !important;
     color: var(--burgundy-primary) !important;
-    margin: 2px 0 10px !important;
+    margin: 4px 0 14px !important;
   }
 
   .contact-topic-group {
-    margin-bottom: 10px !important;
+    margin-bottom: 14px !important;
   }
 
   .contact-topic-label {
-    font-size: 0.72rem !important;
-    margin-bottom: 4px !important;
+    font-size: 0.74rem !important;
+    margin-bottom: 6px !important;
     color: var(--text-secondary) !important;
   }
 
   .contact-topic-pills {
-    gap: 6px !important;
+    gap: 8px !important;
     flex-wrap: wrap !important;
   }
 
   .topic-pill {
-    padding: 6px 10px !important;
-    font-size: 0.72rem !important;
-    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    font-size: 0.76rem !important;
+    border-radius: 10px !important;
+    min-height: 36px !important;
   }
 
   .contact-form-row {
     grid-template-columns: 1fr !important;
-    gap: 8px !important;
+    gap: 10px !important;
   }
 
   .contact-field-wrap {
-    margin-bottom: 6px !important;
+    margin-bottom: 10px !important;
   }
 
   .contact-field-label {
-    font-size: 0.70rem !important;
-    margin-bottom: 3px !important;
+    font-size: 0.74rem !important;
+    margin-bottom: 4px !important;
     color: var(--text-secondary) !important;
   }
 
-  .contact-input,
-  .contact-textarea {
-    padding: 9px 12px !important;
-    font-size: 0.82rem !important;
-    border-radius: 8px !important;
+  /* 48px height touch inputs to prevent iOS auto-zoom and mis-taps */
+  .contact-input {
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 12px 14px !important;
+    font-size: 16px !important;
+    border-radius: 12px !important;
     background: #F8F9FB !important;
     color: var(--text-primary) !important;
     border: 1px solid var(--border-medium) !important;
   }
 
+  .contact-textarea {
+    padding: 12px 14px !important;
+    font-size: 16px !important;
+    border-radius: 12px !important;
+    background: #F8F9FB !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-medium) !important;
+    min-height: 100px !important;
+  }
+
   .contact-channel-row {
-    margin: 6px 0 !important;
+    margin: 10px 0 !important;
   }
 
   .contact-channel-label {
-    font-size: 0.70rem !important;
+    font-size: 0.74rem !important;
     color: var(--text-secondary) !important;
   }
 
   .channel-chip {
-    padding: 5px 10px !important;
-    font-size: 0.70rem !important;
-    border-radius: 6px !important;
+    padding: 7px 12px !important;
+    font-size: 0.74rem !important;
+    border-radius: 8px !important;
   }
 
+  /* Thumb-Zone Touch Action Buttons (48px height) */
   .contact-action-row {
     display: flex !important;
-    flex-direction: row !important;
-    gap: 8px !important;
-    margin-top: 10px !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    margin-top: 14px !important;
   }
 
-  .btn-submit-luxury,
+  .btn-submit-luxury {
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    font-size: 0.90rem !important;
+    font-weight: 600 !important;
+    border-radius: 14px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
   .btn-whatsapp-instant {
-    flex: 1 !important;
-    padding: 10px 12px !important;
-    font-size: 0.76rem !important;
-    border-radius: 8px !important;
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    font-size: 0.90rem !important;
+    font-weight: 600 !important;
+    border-radius: 14px !important;
     justify-content: center !important;
     text-align: center !important;
   }
@@ -2518,10 +2649,11 @@ body {
 
   .contact-minimal-footer {
     flex-direction: column !important;
-    gap: 8px !important;
+    gap: 10px !important;
     text-align: center !important;
-    font-size: 0.72rem !important;
+    font-size: 0.74rem !important;
     color: var(--text-muted) !important;
+    padding-top: 16px !important;
   }
 
   .contact-minimal-links {
