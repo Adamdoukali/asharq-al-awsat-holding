@@ -15,6 +15,10 @@
   <!-- Luxury Grey & White Holding Stylesheet -->
   <link rel="stylesheet" href="styles/holding.css">
 
+  <!-- Preload Core 3D Stage Assets for Instant Smooth Rendering -->
+  <link rel="preload" href="assets/knight.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <link rel="preload" href="assets/emblem_gold.png" as="image">
+
   <!-- Lenis & GSAP CDN Scripts for Smooth Luxury Scrolling -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -596,12 +600,20 @@
       updatePageIndicator(targetIndex);
       checkHeaderScroll(targetIndex);
 
+      // Lock scroll choreography interpolation during discrete 3D GSAP flight
+      window.isPageScrolling = true;
+      if (window._pageScrollTimer) clearTimeout(window._pageScrollTimer);
+      window._pageScrollTimer = setTimeout(() => {
+        window.isPageScrolling = false;
+      }, 1250);
+
       // Trigger 3D Knight Cinematic Flight Animation
       if (typeof window.__scfoTransitionToPage === 'function') {
         window.__scfoTransitionToPage(targetIndex, instant);
       }
 
       if (instant) {
+        window.isPageScrolling = false;
         if (lenis) {
           lenis.scrollTo(targetIndex === 0 ? 0 : targetEl, { immediate: true });
         } else {
@@ -614,7 +626,10 @@
         lenis.scrollTo(targetIndex === 0 ? 0 : targetEl, {
           duration: 1.15,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          lock: false
+          lock: false,
+          onComplete: () => {
+            window.isPageScrolling = false;
+          }
         });
       } else {
         if (targetIndex === 0) {
@@ -622,6 +637,9 @@
         } else {
           targetEl.scrollIntoView({ behavior: 'smooth' });
         }
+        setTimeout(() => {
+          window.isPageScrolling = false;
+        }, 800);
       }
     }
     window.goToPage = goToPage;
@@ -735,14 +753,14 @@
         ease: 'none'
       }, 0);
 
-      // (B) Elegant ScrollTriggers for the 3 Core Sections
+      // (B) Elegant ScrollTriggers for the Core Sections
       // 1. Family Word Section
       gsap.fromTo('#family-word .family-editorial-col',
-        { y: 50, opacity: 0 },
+        { y: 36, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1.1,
+          duration: 1.0,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: '#family-word',
@@ -751,17 +769,17 @@
           }
         }
       );
-      gsap.fromTo('#family-word .family-visual-col',
-        { y: 60, opacity: 0, scale: 0.96 },
+      gsap.fromTo('#family-word .family-pillar-item',
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          scale: 1,
-          duration: 1.2,
+          duration: 0.8,
+          stagger: 0.1,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: '#family-word',
-            start: 'top 70%',
+            trigger: '#family-word .family-pillars-list',
+            start: 'top 85%',
             toggleActions: 'play none none reverse'
           }
         }
@@ -769,11 +787,11 @@
 
       // 2. Rental Company Section Reveal
       gsap.fromTo('#rental-company .portal-info-box',
-        { y: 50, opacity: 0 },
+        { y: 36, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1.1,
+          duration: 1.0,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: '#rental-company',
@@ -782,17 +800,17 @@
           }
         }
       );
-      gsap.fromTo('#rental-company .circle-auto-badge',
-        { scale: 0.8, opacity: 0, rotate: -20 },
+      gsap.fromTo('#rental-company .portal-badges-row .portal-pill',
+        { scale: 0.94, opacity: 0 },
         {
           scale: 1,
           opacity: 1,
-          rotate: 0,
-          duration: 1.2,
-          ease: 'back.out(1.4)',
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
           scrollTrigger: {
-            trigger: '#rental-company',
-            start: 'top 70%',
+            trigger: '#rental-company .portal-badges-row',
+            start: 'top 85%',
             toggleActions: 'play none none reverse'
           }
         }
@@ -800,11 +818,11 @@
 
       // 3. Real Estate Company Section Reveal
       gsap.fromTo('#real-estate-company .portal-info-box',
-        { y: 50, opacity: 0 },
+        { y: 36, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1.1,
+          duration: 1.0,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: '#real-estate-company',
@@ -813,16 +831,33 @@
           }
         }
       );
-      gsap.fromTo('#real-estate-company .project-peek-card',
-        { y: 60, opacity: 0, stagger: 0.15 },
+      gsap.fromTo('#real-estate-company .portal-project-chip',
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          duration: 0.8,
+          stagger: 0.1,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: '#real-estate-company',
-            start: 'top 70%',
+            trigger: '#real-estate-company .portal-projects-chips',
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          }
+        }
+      );
+
+      // 4. Contact Section Reveal
+      gsap.fromTo('#contact .contact-console-card',
+        { y: 36, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.0,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '#contact',
+            start: 'top 75%',
             toggleActions: 'play none none reverse'
           }
         }

@@ -869,6 +869,7 @@
       const familyTop = family.offsetTop;
       const rentalTop = rental.offsetTop;
       const estateTop = estate.offsetTop;
+      const contactTop = contact ? contact.offsetTop : (estateTop + vh);
       const heroPos = getHeroPlacement();
       const rightX = heroPos.posX;
       const leftX = -1.65;
@@ -878,10 +879,11 @@
       if (scrollY < familyTop - vh * 0.15) {
         const start = vh * 0.15;
         const end = familyTop - vh * 0.15;
-        const t = Math.max(0, Math.min(1, (scrollY - start) / (end - start)));
+        const t = Math.max(0, Math.min(1, (scrollY - start) / Math.max(1, end - start)));
         state.posX = gsap.utils.interpolate(heroPos.posX, leftX, t);
         state.posY = gsap.utils.interpolate(heroPos.posY, 0.02, t);
         state.rotY = gsap.utils.interpolate(-0.38, 0.50, t);
+        state.rotX = 0.04;
         state.scale = gsap.utils.interpolate(heroPos.scale, 0.88, t);
         state.emblemX = gsap.utils.interpolate(heroPos.emblemX, -1.65, t);
         state.emblemY = gsap.utils.interpolate(heroPos.emblemY, 0.12, t);
@@ -891,10 +893,11 @@
       else if (scrollY < rentalTop - vh * 0.15) {
         const start = familyTop + vh * 0.15;
         const end = rentalTop - vh * 0.15;
-        const t = Math.max(0, Math.min(1, (scrollY - start) / (end - start)));
+        const t = Math.max(0, Math.min(1, (scrollY - start) / Math.max(1, end - start)));
         state.posX = gsap.utils.interpolate(leftX, farRightX, t);
         state.posY = gsap.utils.interpolate(0.02, -0.04, t);
         state.rotY = gsap.utils.interpolate(0.50, -0.52, t);
+        state.rotX = 0.04;
         state.scale = 0.88;
         state.emblemX = gsap.utils.interpolate(-1.65, 1.65, t);
         state.emblemOpacity = gsap.utils.interpolate(0.40, 0.42, t);
@@ -903,7 +906,7 @@
       else if (scrollY < estateTop - vh * 0.15) {
         const start = rentalTop + vh * 0.15;
         const end = estateTop - vh * 0.15;
-        const t = Math.max(0, Math.min(1, (scrollY - start) / (end - start)));
+        const t = Math.max(0, Math.min(1, (scrollY - start) / Math.max(1, end - start)));
         state.posX = gsap.utils.interpolate(farRightX, leftX, t);
         state.posY = gsap.utils.interpolate(-0.04, 0.04, t);
         state.rotY = gsap.utils.interpolate(-0.52, 0.50, t);
@@ -916,10 +919,11 @@
       else {
         const start = estateTop + vh * 0.15;
         const end = contactTop;
-        const t = Math.max(0, Math.min(1, (scrollY - start) / (end - start)));
+        const t = Math.max(0, Math.min(1, (scrollY - start) / Math.max(1, end - start)));
         state.posX = gsap.utils.interpolate(leftX, 1.25, t);
         state.posY = gsap.utils.interpolate(0.04, -0.10, t);
         state.rotY = gsap.utils.interpolate(0.50, -0.35, t);
+        state.rotX = 0.04;
         state.scale = gsap.utils.interpolate(0.88, 0.82, t);
         state.emblemX = gsap.utils.interpolate(-1.65, 0.95, t);
         state.emblemOpacity = gsap.utils.interpolate(0.40, 0.35, t);
