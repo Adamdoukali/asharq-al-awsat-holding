@@ -165,7 +165,7 @@
         'villas': {
           title: 'Les Villas Assalam (Mabrok)',
           location: 'Colline de Malabata, Tanger',
-          price: '2 500 000 DH',
+          price: '3 500 000 DH (3,5 MDH)',
           description: 'Propriété d’exception sur la prestigieuse colline de Malabata. Ces somptueuses villas jumelées offrent un panorama spectaculaire sur la baie de Tanger, réparties sur 4 niveaux (sous-sol aménagé, 2 étages résidentiels et rooftop privatif avec vue mer).',
           image: 'assets/projects/villas_hero.jpg',
           whatsapp: '212600907262',

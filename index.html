@@ -7,10 +7,10 @@
   <meta name="description" content="Asharq Al Awsat Group — Plus de 35 ans de vision et d'excellence dans le développement immobilier de prestige et la mobilité de luxe à Tanger, Maroc.">
   <link rel="icon" type="image/png" href="assets/emblem_gold.png">
 
-  <!-- Apple & Modern Minimalist Fonts: Caveat (Ray Corral luxury script), Plus Jakarta Sans & Inter -->
+  <!-- Architectural Luxury Typography: Cormorant Garamond, Plus Jakarta Sans & Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Luxury Grey & White Holding Stylesheet -->
   <link rel="stylesheet" href="styles/holding.css">
@@ -298,7 +298,7 @@
               </div>
               <div class="chip-content">
                 <span class="chip-title">Palmares</span>
-                <span class="chip-loc">Grand Stade • R+5</span>
+                <span class="chip-loc">Moyen Standing • Grand Stade</span>
               </div>
             </a>
             <a href="https://asharq-al-awsat-real-estate.vercel.app/residence-assalam" class="portal-project-chip">
@@ -307,8 +307,8 @@
                 <img src="assets/projects/logo_assalam.png" alt="Assalam Logo" class="chip-logo-img">
               </div>
               <div class="chip-content">
-                <span class="chip-title">Assalam</span>
-                <span class="chip-loc">Vue Mer Panoramique</span>
+                <span class="chip-title">Assalam <em style="color:#DC2626; font-size: 0.72rem; font-style: normal; font-weight: 700;">(Sold Out)</em></span>
+                <span class="chip-loc">Vue Mer • 100% Vendu</span>
               </div>
             </a>
             <a href="https://asharq-al-awsat-real-estate.vercel.app/villas-assalam" class="portal-project-chip">
@@ -317,8 +317,8 @@
                 <img src="assets/projects/logo_villas.png" alt="Villas Malabata Logo" class="chip-logo-img">
               </div>
               <div class="chip-content">
-                <span class="chip-title">Villas Malabata</span>
-                <span class="chip-loc">Baie de Tanger</span>
+                <span class="chip-title">Villas Malabata <em style="color:#DC2626; font-size: 0.72rem; font-style: normal; font-weight: 700;">(Sold Out)</em></span>
+                <span class="chip-loc">Baie de Tanger • 100% Vendu</span>
               </div>
             </a>
           </div>
@@ -497,17 +497,18 @@
       '#contact'
     ];
     let currentPageIndex = 0;
-    let isPageScrolling = false;
-    let pageScrollLockTimer = null;
 
-    // Initialize Lenis engine (smooth programmatic scrollTo without free wheel drift)
+    // Initialize Lenis engine (Buttery Smooth Inertia Scrolling)
     let lenis;
     if (typeof Lenis !== 'undefined') {
       lenis = new Lenis({
         duration: 1.15,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: 'vertical',
-        smoothWheel: false,
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.2,
         syncTouch: false
       });
       window.lenis = lenis;
@@ -550,33 +551,39 @@
       }
     }
 
-    const isMobileMode = () => window.innerWidth <= 820 || (('ontouchstart' in window) && window.innerWidth <= 1024);
-
-    // Dynamic Header & Scroll Position Tracking for Mobile & Free Scroll
-    window.addEventListener('scroll', () => {
-      const scrollY = window.scrollY || window.pageYOffset;
-      if (scrollY > 50) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
+    // Synchronize scroll position across desktop & mobile
+    function syncScrollState() {
+      const scrollY = window.scrollY || (lenis ? lenis.scroll : window.pageYOffset);
+      if (header) {
+        if (scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
       }
 
-      if (isMobileMode()) {
-        pageIds.forEach((id, idx) => {
-          const el = document.querySelector(id);
-          if (el) {
-            const rect = el.getBoundingClientRect();
-            if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= window.innerHeight * 0.45) {
+      const vh = window.innerHeight;
+      pageIds.forEach((id, idx) => {
+        const el = document.querySelector(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh * 0.45 && rect.bottom >= vh * 0.45) {
+            if (currentPageIndex !== idx) {
               currentPageIndex = idx;
               window.currentPageIndex = idx;
               updatePageIndicator(idx);
             }
           }
-        });
-      }
-    }, { passive: true });
+        }
+      });
+    }
 
-    // Discrete Page Navigation Function (Desktop: 4 Moves with 3D Knight Arc; Mobile: Native Smooth Scroll)
+    window.addEventListener('scroll', syncScrollState, { passive: true });
+    if (lenis) {
+      lenis.on('scroll', syncScrollState);
+    }
+
+    // Page Navigation Function (Smooth Lenis Flight & 3D Knight Arc)
     function goToPage(targetIndex, instant = false) {
       if (targetIndex < 0) targetIndex = 0;
       if (targetIndex >= pageIds.length) targetIndex = pageIds.length - 1;
@@ -594,43 +601,20 @@
         window.__scfoTransitionToPage(targetIndex, instant);
       }
 
-      // Mobile Handling: Native smooth scrolling with NO lock
-      if (isMobileMode()) {
-        if (targetIndex === 0) {
-          window.scrollTo({ top: 0, behavior: instant ? 'auto' : 'smooth' });
-        } else if (targetEl) {
-          targetEl.scrollIntoView({ behavior: instant ? 'auto' : 'smooth' });
-        }
-        return;
-      }
-
-      // Desktop Handling: Discrete snap navigation with Lenis & lock
-      isPageScrolling = true;
-      window.isPageScrolling = true;
-      clearTimeout(pageScrollLockTimer);
-
       if (instant) {
         if (lenis) {
           lenis.scrollTo(targetIndex === 0 ? 0 : targetEl, { immediate: true });
         } else {
           window.scrollTo(0, targetIndex === 0 ? 0 : targetEl.offsetTop);
         }
-        isPageScrolling = false;
-        window.isPageScrolling = false;
         return;
       }
 
       if (lenis) {
         lenis.scrollTo(targetIndex === 0 ? 0 : targetEl, {
           duration: 1.15,
-          lock: true,
-          onComplete: () => {
-            clearTimeout(pageScrollLockTimer);
-            pageScrollLockTimer = setTimeout(() => {
-              isPageScrolling = false;
-              window.isPageScrolling = false;
-            }, 100);
-          }
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          lock: false
         });
       } else {
         if (targetIndex === 0) {
@@ -639,80 +623,8 @@
           targetEl.scrollIntoView({ behavior: 'smooth' });
         }
       }
-
-      pageScrollLockTimer = setTimeout(() => {
-        isPageScrolling = false;
-        window.isPageScrolling = false;
-      }, 1300);
     }
     window.goToPage = goToPage;
-
-    // Wheel Event Interception: Active ONLY on Desktop Mice/Trackpads
-    let wheelAccumulator = 0;
-    let wheelResetTimeout = null;
-    const WHEEL_THRESHOLD = 26;
-
-    window.addEventListener('wheel', (e) => {
-      // Allow natural fluid scrolling on mobile devices
-      if (isMobileMode()) return;
-
-      // Prevent continuous browser scrolling on desktop for 5 crisp slides
-      e.preventDefault();
-
-      if (isPageScrolling) return;
-
-      wheelAccumulator += e.deltaY;
-      clearTimeout(wheelResetTimeout);
-      wheelResetTimeout = setTimeout(() => {
-        wheelAccumulator = 0;
-      }, 200);
-
-      if (wheelAccumulator >= WHEEL_THRESHOLD) {
-        wheelAccumulator = 0;
-        if (currentPageIndex < pageIds.length - 1) {
-          goToPage(currentPageIndex + 1);
-        }
-      } else if (wheelAccumulator <= -WHEEL_THRESHOLD) {
-        wheelAccumulator = 0;
-        if (currentPageIndex > 0) {
-          goToPage(currentPageIndex - 1);
-        }
-      }
-    }, { passive: false });
-
-    // Touch Swipe Handling: Only active on desktop/large screens, NEVER block mobile thumb scrolling
-    let touchStartY = 0;
-    let touchStartX = 0;
-    let touchStartTime = 0;
-
-    window.addEventListener('touchstart', (e) => {
-      if (isMobileMode()) return;
-      if (e.touches.length > 0) {
-        touchStartY = e.touches[0].clientY;
-        touchStartX = e.touches[0].clientX;
-        touchStartTime = Date.now();
-      }
-    }, { passive: true });
-
-    window.addEventListener('touchend', (e) => {
-      if (isMobileMode()) return;
-      if (isPageScrolling) return;
-      if (e.changedTouches.length > 0) {
-        const touchEndY = e.changedTouches[0].clientY;
-        const touchEndX = e.changedTouches[0].clientX;
-        const deltaY = touchStartY - touchEndY;
-        const deltaX = touchStartX - touchEndX;
-        const duration = Date.now() - touchStartTime;
-
-        if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 38 && duration < 750) {
-          if (deltaY > 0 && currentPageIndex < pageIds.length - 1) {
-            goToPage(currentPageIndex + 1);
-          } else if (deltaY < 0 && currentPageIndex > 0) {
-            goToPage(currentPageIndex - 1);
-          }
-        }
-      }
-    }, { passive: true });
 
     // Keyboard Navigation (Arrow keys, Space, PageUp/Down, Home/End)
     window.addEventListener('keydown', (e) => {
@@ -720,8 +632,6 @@
       if (navKeys.includes(e.code)) {
         if (e.target && e.target.matches('input, textarea, select, button')) return;
         e.preventDefault();
-
-        if (isPageScrolling) return;
 
         if (e.code === 'ArrowDown' || e.code === 'PageDown' || e.code === 'Space') {
           if (currentPageIndex < pageIds.length - 1) goToPage(currentPageIndex + 1);

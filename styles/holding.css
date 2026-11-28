@@ -4,7 +4,7 @@
    High-Contrast Deep Ink Typography & Vibrant Royal Burgundy / Gold Accents
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 :root {
   /* Crisp Modern Pure White & Architectural Light Grey Palette */
@@ -55,12 +55,18 @@
   --border-burgundy: rgba(158, 27, 50, 0.28);
   --border-gold: rgba(197, 160, 89, 0.35);
 
-  /* Apple UI Design System Radii */
-  --font-apple: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  /* Unslop Architectural Typography & Nested Radii */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+  --font-apple: var(--font-sans);
+  --font-serif: var(--font-display);
+
   --radius-pill: 9999px;
-  --radius-card: 28px;
-  --radius-inner: 18px;
-  --radius-input: 14px;
+  --radius-card: 16px;
+  --radius-inner: 12px;
+  --radius-button: 8px;
+  --radius-input: 8px;
 
   /* Crisp Modern Shadows */
   --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
@@ -81,6 +87,10 @@ html {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(158, 27, 50, 0.3) transparent;
 }
 
 body {
@@ -192,12 +202,12 @@ body {
   padding: 11px 24px;
   border-radius: var(--radius-pill);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   border: none;
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(158, 27, 50, 0.32);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .btn-apple-dark:hover {
@@ -215,11 +225,11 @@ body {
   padding: 10px 22px;
   border-radius: var(--radius-pill);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   border: 1px solid var(--border-burgundy);
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-apple-outline:hover {
@@ -330,7 +340,7 @@ body {
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08), 0 2px 10px rgba(0, 0, 0, 0.04);
   z-index: 10;
   pointer-events: auto;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .scfo-controls-bar:hover {
@@ -341,8 +351,8 @@ body {
 
 .scfo-control-label {
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-secondary);
   padding-right: 8px;
@@ -375,13 +385,13 @@ body {
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: all 0.25s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .scfo-finish-btn:hover {
@@ -523,8 +533,8 @@ body {
 .hero-scroll-text {
   font-family: var(--font-apple);
   font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
   transition: color 0.25s ease;
@@ -608,10 +618,10 @@ body {
 }
 
 .hero-en-title {
-  font-family: var(--font-apple);
-  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
@@ -749,26 +759,28 @@ body {
 }
 
 .family-heading {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(2.3rem, 4vw, 3.6rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
   color: var(--text-primary);
   margin: 0;
 }
 
 .family-script-motto {
-  font-family: 'Caveat', cursive, Georgia, serif;
-  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 400;
   color: var(--burgundy-primary);
-  margin: -8px 0 4px;
-  letter-spacing: 0.02em;
+  margin: -4px 0 6px;
+  letter-spacing: 0.01em;
 }
 
 .family-lead-statement {
   font-size: 1.04rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--text-secondary);
   margin: 0;
 }
@@ -776,14 +788,16 @@ body {
 .family-quote-box {
   background: #FFFFFF;
   border-left: 3px solid var(--burgundy-primary);
-  padding: 16px 20px;
-  border-radius: 0 16px 16px 0;
+  padding: 18px 24px;
+  border-radius: 0 var(--radius-inner) var(--radius-inner) 0;
   backdrop-filter: blur(12px);
-  font-size: 0.98rem;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
   font-style: italic;
-  line-height: 1.55;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--text-primary);
-  margin: 2px 0;
+  margin: 4px 0;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
 }
 
@@ -997,14 +1011,14 @@ body {
   align-items: center;
   gap: 10px;
   width: fit-content;
-  padding: 7px 18px;
+  padding: 6px 16px;
   border-radius: var(--radius-pill);
   background: #FFFFFF;
   backdrop-filter: blur(14px);
   border: 1px solid var(--border-burgundy);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--burgundy-primary);
   box-shadow: 0 4px 16px rgba(158, 27, 50, 0.08);
@@ -1019,10 +1033,11 @@ body {
 }
 
 .portal-title {
+  font-family: var(--font-display);
   font-size: clamp(2.4rem, 4.4vw, 3.8rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   margin: 0;
   display: flex;
@@ -1042,16 +1057,17 @@ body {
 }
 
 .portal-french-name {
-  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
-  font-weight: 900;
-  letter-spacing: 0.18em;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--text-primary);
   text-transform: uppercase;
 }
 
 .portal-subtitle {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.18rem;
+  font-weight: 500;
   color: var(--text-secondary);
   letter-spacing: -0.01em;
   margin: 0;
@@ -1059,7 +1075,7 @@ body {
 
 .portal-desc {
   font-size: 1.02rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--text-secondary);
   max-width: 620px;
   margin: 0;
@@ -1075,13 +1091,13 @@ body {
 .portal-pill {
   display: inline-flex;
   align-items: center;
-  padding: 8px 16px;
+  padding: 7px 15px;
   background: #FFFFFF;
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-pill);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--text-primary);
   letter-spacing: 0.02em;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
@@ -1095,21 +1111,21 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 32px;
-  font-size: 0.98rem;
-  font-weight: 800;
-  border-radius: var(--radius-pill);
+  padding: 14px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-button);
   background: linear-gradient(135deg, var(--burgundy-primary) 0%, var(--burgundy-vivid) 100%);
   color: #FFFFFF;
   text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 10px 30px rgba(158, 27, 50, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 8px 24px rgba(158, 27, 50, 0.3);
 }
 
 .btn-portal-action:hover {
   background: linear-gradient(135deg, var(--burgundy-deep) 0%, var(--burgundy-primary) 100%);
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 16px 38px rgba(158, 27, 50, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(158, 27, 50, 0.4);
 }
 
 .btn-portal-action svg {
@@ -1221,21 +1237,22 @@ body {
   border-radius: var(--radius-inner);
   text-decoration: none;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .portal-project-chip:hover {
   background: #FFFFFF;
   border-color: var(--burgundy-primary);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: 0 12px 30px rgba(158, 27, 50, 0.12);
 }
 
 .chip-num {
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--burgundy-primary);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
@@ -1243,7 +1260,7 @@ body {
   width: 38px;
   height: 38px;
   min-width: 38px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: #F8F9FB;
   border: 1px solid var(--border-subtle);
   display: flex;
@@ -1252,7 +1269,7 @@ body {
   padding: 5px;
   flex-shrink: 0;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .portal-project-chip:hover .chip-logo-box {
@@ -1419,19 +1436,19 @@ body {
 }
 
 .contact-main-heading {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.7rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-  line-height: 1.05;
+  line-height: 1.1;
 }
 
 .contact-sub-statement {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.55;
   color: var(--burgundy-primary);
-  font-weight: 600;
+  font-weight: 500;
   margin: 0;
 }
 
@@ -1444,9 +1461,9 @@ body {
 
 .contact-topic-label {
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
   color: var(--text-secondary);
 }
 
@@ -1461,12 +1478,12 @@ body {
   border: 1px solid var(--border-medium);
   background: var(--bg-canvas);
   color: var(--text-secondary);
-  padding: 8px 16px;
+  padding: 7px 15px;
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1484,7 +1501,7 @@ body {
   color: #FFFFFF;
   border-color: var(--burgundy-primary);
   box-shadow: 0 4px 18px rgba(158, 27, 50, 0.35);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Fields Grid */
@@ -1508,8 +1525,8 @@ body {
 
 .contact-field-label {
   font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
@@ -1519,13 +1536,13 @@ body {
   width: 100%;
   background: #F8F9FB;
   border: 1px solid var(--border-medium);
-  border-radius: 14px;
+  border-radius: var(--radius-input);
   padding: 11px 16px;
   font-family: var(--font-apple);
   font-size: 0.92rem;
   color: var(--text-primary);
   outline: none;
-  transition: all 0.25s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   box-sizing: border-box;
 }
 
@@ -1557,8 +1574,8 @@ body {
 
 .contact-channel-label {
   font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
@@ -1572,12 +1589,12 @@ body {
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: 500;
   background: var(--bg-canvas);
   border: 1px solid var(--border-medium);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .channel-chip:hover {
@@ -1605,23 +1622,23 @@ body {
   justify-content: center;
   gap: 10px;
   flex: 1;
-  padding: 14px 26px;
+  padding: 13px 26px;
   background: linear-gradient(135deg, var(--burgundy-primary) 0%, var(--burgundy-vivid) 100%);
   color: #FFFFFF;
   font-family: var(--font-apple);
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-size: 0.92rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   border: none;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(158, 27, 50, 0.35);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .btn-submit-luxury:hover {
   background: linear-gradient(135deg, var(--burgundy-deep) 0%, var(--burgundy-primary) 100%);
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-2px);
   box-shadow: 0 14px 34px rgba(158, 27, 50, 0.45);
 }
 
@@ -1637,16 +1654,16 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 13px 20px;
-  border-radius: var(--radius-pill);
+  padding: 12px 20px;
+  border-radius: var(--radius-button);
   background: rgba(37, 211, 102, 0.12);
   border: 1px solid rgba(37, 211, 102, 0.4);
   color: #128C7E;
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-whatsapp-instant:hover {
@@ -1714,9 +1731,9 @@ body {
   padding: 8px 18px;
   border-radius: var(--radius-pill);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s ease, border-color 0.2s ease;
   margin-top: 8px;
 }
 
@@ -1850,14 +1867,14 @@ body {
 }
 
 .scroll-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: rgba(14, 16, 21, 0.25);
-  border: 1px solid rgba(14, 16, 21, 0.35);
+  background: rgba(14, 16, 21, 0.22);
+  border: 1px solid rgba(14, 16, 21, 0.3);
   padding: 0;
   cursor: pointer;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
   outline: none;
   position: relative;
 }
