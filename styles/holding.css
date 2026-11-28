@@ -4,7 +4,7 @@
    High-Contrast Deep Ink Typography & Vibrant Royal Burgundy / Gold Accents
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   /* Crisp Modern Pure White & Architectural Light Grey Palette */
@@ -55,11 +55,11 @@
   --border-burgundy: rgba(158, 27, 50, 0.28);
   --border-gold: rgba(197, 160, 89, 0.35);
 
-  /* Unslop Architectural Typography & Nested Radii (heydamir/unslop standard) */
-  --font-display: 'Instrument Serif', 'Newsreader', 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Instrument Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-arabic: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-arabic-display: 'Amiri', 'Traditional Arabic', serif;
+  /* Unified Brand Typography: Inter & Cairo (matching Perfect Rental / perfectrental.ma) */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-arabic: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-arabic-display: 'Cairo', system-ui, -apple-system, sans-serif;
   --font-apple: var(--font-sans);
   --font-serif: var(--font-display);
 
