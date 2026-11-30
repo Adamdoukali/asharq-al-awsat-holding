@@ -138,6 +138,129 @@ body {
 }
 
 /* ==========================================================================
+   Header Top Utility Bar: Contacts (+212) & Social Media
+   High-Precision Luxury Utility Strip
+   ========================================================================== */
+.header-top-bar {
+  width: 100%;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(14, 16, 21, 0.07);
+  box-sizing: border-box;
+}
+
+.header-top-bar-inner {
+  width: 100%;
+  max-width: 100%;
+  padding: 7px 6vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  font-family: var(--font-sans, 'Inter', -apple-system, sans-serif);
+}
+
+.top-bar-contacts {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.top-bar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #374151;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.top-bar-link:hover {
+  color: #9E1B32;
+  transform: translateY(-0.5px);
+}
+
+.top-bar-icon {
+  color: #4B5563;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.top-bar-link:hover .top-bar-icon {
+  color: #9E1B32;
+}
+
+.top-bar-divider {
+  color: rgba(14, 16, 21, 0.2);
+  font-weight: 300;
+  font-size: 0.82rem;
+  user-select: none;
+  margin: 0 2px;
+}
+
+.top-bar-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-bar-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #374151;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.top-bar-social-link:hover {
+  color: #9E1B32;
+  transform: translateY(-1px);
+  background-color: rgba(158, 27, 50, 0.06);
+}
+
+.top-bar-social-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 768px) {
+  .header-top-bar-inner {
+    padding: 6px 16px;
+  }
+  .top-bar-contacts {
+    gap: 8px;
+  }
+  .top-bar-link {
+    font-size: 0.70rem;
+    gap: 4px;
+  }
+  .top-bar-icon {
+    width: 11px;
+    height: 11px;
+  }
+  .top-bar-socials {
+    gap: 6px;
+  }
+  .top-bar-social-link {
+    width: 22px;
+    height: 22px;
+  }
+  .top-bar-social-link svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* ==========================================================================
    Header: Minimalist Apple Floating Nav (Crisp White & Frosted Glass)
    ========================================================================== */
 .holding-header {
@@ -146,27 +269,34 @@ body {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 18px 6vw;
+  padding: 0;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.92);
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   border-bottom: 1px solid var(--border-subtle);
   transform: translateY(-115%);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, padding 0.35s ease, background 0.3s ease;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, background 0.3s ease;
 }
 
 .holding-header.scrolled {
   transform: translateY(0);
   opacity: 1;
   pointer-events: auto;
-  padding: 14px 6vw;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
   border-bottom-color: var(--border-medium);
+}
+
+.holding-header-main {
+  width: 100%;
+  padding: 12px 6vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 .holding-nav-links {
@@ -2102,16 +2232,21 @@ body {
 
   /* 2. Apple Minimalist Mobile Header */
   .holding-header {
-    padding: 8px 16px !important;
-    height: 54px !important;
+    padding: 0 !important;
+    height: auto !important;
     transform: translateY(0) !important;
     opacity: 1 !important;
     pointer-events: auto !important;
-    background: rgba(255, 255, 255, 0.94) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     backdrop-filter: blur(20px) !important;
     -webkit-backdrop-filter: blur(20px) !important;
     border-bottom: 1px solid var(--border-subtle) !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  .holding-header-main {
+    padding: 8px 16px !important;
+    height: 52px !important;
   }
 
   .holding-nav-links {
@@ -2700,6 +2835,9 @@ body {
   }
 
   .holding-header {
+    padding: 0 !important;
+  }
+  .holding-header-main {
     padding: 8px 12px !important;
   }
 }
