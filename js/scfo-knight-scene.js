@@ -303,7 +303,7 @@
         });
       }
 
-      drawTopArc('★ MADE BY CLARODIG ★ CLARODIGI.COM ★', 368, 0.045);
+      drawTopArc('★ MADE BY CLARODIGI ★ CLARODIGI.COM ★', 368, 0.045);
       drawBottomArc('★ DESIGNED BY ADAM DOUKALI ★ 2026 ★', 368, 0.046);
 
       // Inner Medallion Circle
@@ -384,7 +384,7 @@
         ctx.textBaseline = 'middle';
         ctx.fillText('◆', cx, cy - 15);
 
-        // Prominent Title: "CLARODIG"
+        // Prominent Title: "CLARODIGI"
         ctx.save();
         ctx.font = '900 52px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
@@ -392,7 +392,7 @@
         ctx.fillStyle = '#FFFFFF';
         ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
         ctx.shadowBlur = 14;
-        ctx.fillText('CLARODIG', cx, cy + 32);
+        ctx.fillText('CLARODIGI', cx, cy + 32);
         ctx.restore();
 
         // Subtitle: "DESIGNED BY ADAM DOUKALI"
@@ -687,7 +687,7 @@
       if (!state.isDragging) {
         if (isSealFacingCamera && (e.target === canvas || e.target.closest('#hero-fullscreen'))) {
           canvas.style.cursor = 'pointer';
-          canvas.title = 'Visiter CLARODIGI.COM (Made by ClaroDiG)';
+          canvas.title = 'Visiter CLARODIGI.COM (Made by Clarodigi)';
         } else if (!state.isDragging) {
           canvas.style.cursor = 'grab';
           canvas.title = '';
